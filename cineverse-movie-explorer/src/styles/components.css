@@ -1,0 +1,61 @@
+/* ---------- Navbar ---------- */
+.navbar { position: sticky; top: 0; z-index: 50; background: rgba(18, 13, 22, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.navbar-inner { max-width: 1200px; margin: 0 auto; padding: 0.8rem 1.25rem; display: flex; align-items: center; justify-content: space-between; }
+.brand { font-family: var(--heading); font-weight: 800; font-size: 1.7rem; letter-spacing: -0.02em; }
+.brand span { color: var(--gold); }
+.nav-links { display: flex; gap: 1.8rem; }
+.nav-links a { color: var(--muted); font-weight: 600; padding: 0.3rem 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-links a.active { color: var(--text); border-bottom-color: var(--red); }
+.badge { background: var(--red); color: #fff; font-size: 0.75rem; border-radius: 999px; padding: 0.05rem 0.5rem; margin-left: 0.4rem; }
+.menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--text); font-size: 1.3rem; border-radius: 8px; padding: 0.2rem 0.7rem; }
+
+/* ---------- Movie grid & cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.4rem; }
+.card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; }
+.card:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5); }
+.card-link { display: block; }
+.card-poster { position: relative; aspect-ratio: 2 / 3; overflow: hidden; background: var(--surface-2); }
+.card-poster img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.card:hover .card-poster img { transform: scale(1.08); }
+.card-info { padding: 0.8rem 0.9rem 1rem; }
+.card-info h3 { font-size: 1.05rem; margin-bottom: 0.2rem; }
+.card-info p { margin: 0; }
+.rating { background: rgba(0, 0, 0, 0.75); color: var(--gold); font-weight: 700; font-size: 0.85rem; padding: 0.15rem 0.55rem; border-radius: 999px; }
+.card-poster .rating { position: absolute; left: 0.6rem; bottom: 0.6rem; }
+.heart { position: absolute; top: 0.6rem; right: 0.6rem; width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 1.3rem; line-height: 1; transition: transform 0.2s, background 0.2s; }
+.heart:hover { transform: scale(1.15); background: rgba(0, 0, 0, 0.85); }
+.heart.active { color: var(--red); background: #fff; }
+
+/* ---------- Search & filters ---------- */
+.searchbar { position: relative; margin-bottom: 1rem; }
+.searchbar input { width: 100%; background: var(--surface); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 0.85rem 3rem 0.85rem 1.3rem; font-size: 1.05rem; font-family: inherit; transition: border-color 0.2s; }
+.searchbar input:focus { outline: none; border-color: var(--gold); }
+.searchbar .clear { position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--muted); font-size: 1.1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.2rem; }
+.chip { background: var(--surface); border: 1px solid var(--line); color: var(--text); padding: 0.4rem 1.1rem; border-radius: 999px; font-size: 0.95rem; font-weight: 600; transition: background 0.2s, border-color 0.2s; }
+.chip:hover { border-color: var(--gold); }
+.chip.active { background: var(--red); border-color: var(--red); }
+.result-count { margin-bottom: 0.8rem; }
+
+/* ---------- Home banner ---------- */
+.banner { position: relative; min-height: 460px; background-size: cover; background-position: center; display: flex; align-items: flex-end; border-bottom: 1px solid var(--line); }
+.banner-shade { position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 8%, rgba(18, 13, 22, 0.35) 70%), linear-gradient(to right, rgba(18, 13, 22, 0.85), transparent 70%); }
+.banner-content { position: relative; max-width: 1200px; width: 100%; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; animation: rise 0.7s ease; }
+.banner-content > * { max-width: 560px; }
+.banner-tag { color: var(--gold); font-weight: 600; margin-bottom: 0.3rem; }
+.banner h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; margin-bottom: 0.5rem; }
+.banner-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0.6rem 0 1.2rem; }
+.dots { position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.5rem; }
+.dots button { width: 12px; height: 12px; border-radius: 50%; border: none; background: var(--line); transition: width 0.3s, background 0.3s; }
+.dots button.active { width: 30px; border-radius: 999px; background: var(--gold); }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Cast ---------- */
+.cast-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1.2rem; }
+.cast-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.15rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 0.6rem; transition: transform 0.25s, border-color 0.25s; }
+.cast-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+.cast-card img, .avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; margin-bottom: 0.5rem; }
+.avatar { display: flex; align-items: center; justify-content: center; background: var(--red); font-family: var(--heading); font-size: 2rem; font-weight: 800; }
+.cast-card strong { font-size: 0.95rem; line-height: 1.25; }
+.cast-card .muted { font-size: 0.85rem; }
